@@ -33,6 +33,8 @@ def create_ec2_instance():
         MaxCount=1,
         InstanceType="t2.micro",
         KeyName="vockey",
+        # Using userdata from file
+        UserData=open("userdata.sh", "r").read(),
         NetworkInterfaces=[
             {
                 "SubnetId": public_subnet_id,
